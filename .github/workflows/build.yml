@@ -27,7 +27,7 @@ jobs:
       - name: Build Linux binary
         run: |
           mkdir -p build
-          bun build --compile ./src/index.js --target=bun-linux-x64-baseline --outfile build/cscript
+          bun build --compile ./index.js --target=bun-linux-x64-baseline --outfile build/cscript
 
       - name: Generate checksum
         run: |
