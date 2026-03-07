@@ -31,7 +31,7 @@ jobs:
 
       - name: Generate checksum
         run: |
-          sha256sum build/app > build/app.sha256
+          sha256sum build/cscript > build/cscript.sha256
 
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
