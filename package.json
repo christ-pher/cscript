@@ -1,0 +1,16 @@
+{
+  "name": "cscript",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "^8.3.0",
+    "@inquirer/select": "^5.1.0"
+  }
+}
