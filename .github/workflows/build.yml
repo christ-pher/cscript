@@ -1,9 +1,15 @@
-name: Build Bun Project
+name: Build and Release Bun Project
 
-on: [push]
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
 
 jobs:
-  build:
+  release:
     runs-on: ubuntu-latest
 
     steps:
@@ -18,5 +24,27 @@ jobs:
       - name: Install dependencies
         run: bun install
 
-      - name: Build project with Bun
-        run: bun build --compile --target=bun-linux-x64-baseline ./index.js --outfile build/cscript
+      - name: Build Linux binary
+        run: |
+          mkdir -p build
+          bun build --compile ./src/index.js --target=bun-linux-x64-baseline --outfile build/cscript
+
+      - name: Generate checksum
+        run: |
+          sha256sum build/app > build/app.sha256
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bun-linux-build
+          path: |
+            build/cscript
+            build/cscript.sha256
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            build/cscript
+            build/cscript.sha256
+          generate_release_notes: true
